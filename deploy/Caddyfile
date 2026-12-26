@@ -1,0 +1,15 @@
+
+# Intro2Elements: kid-friendly periodic table explorer. Static files, open to anyone with the address.
+elements.mxquant.duckdns.org {
+	root * /srv/intro2elements
+	encode zstd gzip
+	header / Cache-Control "no-cache"
+	header /assets/* Cache-Control "public, max-age=31536000, immutable"
+	header X-Robots-Tag "noindex, nofollow"
+	header X-Content-Type-Options nosniff
+	file_server
+}
+
+http://elements.mxquant.duckdns.org {
+	redir https://elements.mxquant.duckdns.org{uri} 301
+}
